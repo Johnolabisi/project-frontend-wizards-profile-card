@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Olabisi - Profile Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Header Section */
+        .profile-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-bio {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .current-time {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Content Sections */
+        .profile-content {
+            padding: 1.5rem;
+        }
+
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            color: #2563eb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover,
+        .social-link:focus {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Lists */
+        .hobbies-list,
+        .dislikes-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hobby-item,
+        .dislike-item {
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        .hobby-item {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .dislike-item {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Focus styles for accessibility */
+        .social-link:focus,
+        button:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .profile-header {
+                padding: 1.5rem;
+            }
+            
+            .avatar-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .profile-content {
+                padding: 1rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .profile-card {
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="profile-card" data-testid="test-profile-card">
+        <header class="profile-header">
+            <figure class="avatar-container">
+                <img 
+                    src="imgjohn.jpg" 
+                    alt="Professional portrait of John Olabisi" 
+                    class="avatar"
+                    data-testid="test-user-avatar">
+            </figure>
+            <h2 class="user-name" data-testid="test-user-name">John Olabisi</h2>
+            <p class="user-bio" data-testid="test-user-bio">Front end developer specializing in creating responsive, accessible web applications with modern technologies.</p>
+            <div class="current-time" data-testid="test-user-time" id="current-time"></div>
+        </header>
+
+        <div class="profile-content">
+            <!-- Social Links -->
+            <section class="section">
+                <h3 class="section-title">Connect</h3>
+                <nav>
+                    <ul class="social-links" data-testid="test-user-social-links">
+                        <li>
+                            <a href="https://twitter.com/thybelovedjohn" 
+                               class="social-link" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               data-testid="test-user-social-twitter">
+                                🐦
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/johnolabisi" 
+                               class="social-link" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               data-testid="test-user-social-github">
+                                💻
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://linkedin.com/in/johnolabisi" 
+                               class="social-link" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               data-testid="test-user-social-linkedin">
+                                💼
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://portfolio.johnolabisi.com" 
+                               class="social-link" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               data-testid="test-user-social-portfolio">
+                                🌐
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Hobbies -->
+            <section class="section">
+                <h3 class="section-title">🎯 Hobbies & Interests</h3>
+                <ul class="hobbies-list" data-testid="test-user-hobbies">
+                    <li class="hobby-item">Open Source</li>
+                    <li class="hobby-item">Photography</li>
+                    <li class="hobby-item">Watching Series</li>
+                    <li class="hobby-item">Reading Tech Blogs</li>
+                    <li class="hobby-item">Playing Piano</li>
+                    <li class="hobby-item">Gaming</li>
+                </ul>
+            </section>
+
+            <!-- Dislikes -->
+            <section class="section">
+                <h3 class="section-title">🚫 Dislikes</h3>
+                <ul class="dislikes-list" data-testid="test-user-dislikes">
+                    <li class="dislike-item">Slow Websites</li>
+                    <li class="dislike-item">Poor Documentation</li>
+                    <li class="dislike-item">Inaccessible UI</li>
+                    <li class="dislike-item">Coffee Without Sugar</li>
+                </ul>
+            </section>
+        </div>
+    </article>
+
+    <script>
+        // Update current time in milliseconds
+        function updateTime() {
+            const timeElement = document.getElementById('current-time');
+            timeElement.textContent = `Current time: ${Date.now()} ms`;
+        }
+
+        // Initial call
+        updateTime();
+
+        // Update time every second (optional - requirement says "at render or on update")
+        setInterval(updateTime, 1000);
+
+        // Add keyboard navigation support
+        document.addEventListener('DOMContentLoaded', function() {
+            const socialLinks = document.querySelectorAll('.social-link');
+            socialLinks.forEach(link => {
+                link.setAttribute('tabindex', '0');
+            });
+        });
+    </script>
+</body>
+</html>
